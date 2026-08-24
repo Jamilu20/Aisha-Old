@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Cakes by A. — Order Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBEFE7;
+    --cream-deep:#F7E4D8;
+    --maroon:#7A2438;
+    --maroon-deep:#5A1A29;
+    --rose:#E9899E;
+    --gold:#C9963C;
+    --gold-soft:#E3C185;
+    --ink:#3A2A28;
+    --line: rgba(122,36,56,0.18);
+    --white:#FFFDFB;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.script{ font-family:'Playfair Display', serif; }
+  .script-accent{ font-family:'Great Vibes', cursive; font-weight:400; }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,239,231,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1100px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand img{ width:42px; height:42px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px var(--gold-soft); }
+  .brand span{ font-size:1.05rem; letter-spacing:.02em; color:var(--maroon-deep); font-weight:600; }
+  nav ul{ list-style:none; display:flex; gap:28px; }
+  nav a{ text-decoration:none; font-size:.92rem; color:var(--ink); position:relative; padding:4px 0; }
+  nav a:hover{ color:var(--maroon); }
+  .cart-btn{
+    background:var(--maroon); color:var(--white); border:none;
+    padding:9px 18px; border-radius:30px; font-family:'Jost'; font-size:.88rem;
+    cursor:pointer; display:flex; align-items:center; gap:8px;
+  }
+  .cart-count{
+    background:var(--gold); color:var(--maroon-deep); border-radius:50%;
+    width:20px; height:20px; font-size:.72rem; display:flex; align-items:center; justify-content:center; font-weight:600;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:1100px; margin:0 auto; padding:64px 24px 40px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center;
+  }
+  .hero-eyebrow{
+    color:var(--gold); text-transform:uppercase; letter-spacing:.22em; font-size:.72rem; font-weight:600;
+  }
+  .hero h1{
+    font-size:3.1rem; color:var(--maroon-deep); line-height:1.08; margin:14px 0 18px; font-weight:600;
+  }
+  .hero h1 em{ font-style:italic; color:var(--rose); }
+  .hero p{ max-width:46ch; color:#5c4844; font-size:1.02rem; margin-bottom:26px; }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--maroon); color:var(--white); text-decoration:none;
+    padding:14px 26px; border-radius:30px; font-size:.94rem; font-weight:500;
+    box-shadow:0 10px 24px -10px rgba(122,36,56,.55);
+    transition:transform .2s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{
+    border:1.5px solid var(--maroon); color:var(--maroon-deep); text-decoration:none;
+    padding:13px 24px; border-radius:30px; font-size:.94rem;
+  }
+  .hero-photo{ position:relative; }
+  .hero-photo .ring{
+    width:100%; aspect-ratio:1; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--gold-soft), var(--cream-deep) 65%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: inset 0 0 0 2px rgba(201,150,60,.4);
+  }
+  .hero-photo img{ width:82%; border-radius:50%; }
+  .hero-badge{
+    position:absolute; bottom:6%; left:-6%;
+    background:var(--white); border-radius:50%;
+    width:108px; height:108px; display:flex; align-items:center; justify-content:center;
+    text-align:center; box-shadow:0 12px 30px -12px rgba(90,26,41,.35);
+    font-family:'Playfair Display'; color:var(--maroon-deep); font-size:.78rem; line-height:1.25; padding:10px;
+    transform:rotate(-8deg);
+  }
+
+  /* drip divider */
+  .drip{ width:100%; height:34px; display:block; }
+
+  /* ---------- Menu ---------- */
+  .section{ max-width:1100px; margin:0 auto; padding:60px 24px; }
+  .section-head{ text-align:center; margin-bottom:44px; }
+  .section-head .script-accent{ font-size:2.6rem; color:var(--rose); display:block; }
+  .section-head h2{ font-size:1.9rem; color:var(--maroon-deep); font-weight:600; }
+  .section-head p{ color:#6b5551; max-width:52ch; margin:10px auto 0; font-size:.95rem; }
+
+  .cat-tabs{ display:flex; justify-content:center; gap:10px; margin-bottom:34px; flex-wrap:wrap; }
+  .cat-tab{
+    border:1px solid var(--line); background:var(--white); padding:9px 20px; border-radius:24px;
+    font-size:.86rem; cursor:pointer; color:var(--maroon-deep);
+  }
+  .cat-tab.active{ background:var(--maroon); color:var(--white); border-color:var(--maroon); }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:22px; }
+  .card{
+    background:var(--white); border-radius:18px; padding:22px;
+    border:1px solid var(--line); position:relative; overflow:hidden;
+    display:flex; flex-direction:column; gap:10px;
+  }
+  .card .icon{ font-size:1.8rem; }
+  .card h3{ font-size:1.12rem; color:var(--maroon-deep); font-weight:600; }
+  .card .desc{ font-size:.85rem; color:#6b5551; flex-grow:1; }
+  .card .price-row{ display:flex; align-items:center; justify-content:space-between; margin-top:6px; }
+  .price{ font-family:'Playfair Display'; font-size:1.15rem; color:var(--gold); font-weight:600; }
+  .add-btn{
+    background:var(--cream-deep); border:1px solid var(--gold-soft); color:var(--maroon-deep);
+    padding:8px 16px; border-radius:20px; font-size:.82rem; cursor:pointer; font-family:'Jost';
+  }
+  .add-btn:hover{ background:var(--gold-soft); }
+  .qty-badge{
+    position:absolute; top:14px; right:14px; background:var(--maroon); color:var(--white);
+    border-radius:50%; width:26px; height:26px; font-size:.78rem; display:none;
+    align-items:center; justify-content:center; font-weight:600;
+  }
+
+  /* ---------- Perks ---------- */
+  .perks{ background:var(--maroon-deep); color:var(--cream); }
+  .perks .section-head h2{ color:var(--cream); }
+  .perks .section-head p{ color:#e7cfd3; }
+  .perk-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; }
+  .perk{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+    border-radius:16px; padding:24px;
+  }
+  .perk .num{ font-family:'Playfair Display'; color:var(--gold); font-size:1.3rem; }
+  .perk h4{ margin:8px 0 6px; font-size:1.02rem; }
+  .perk p{ font-size:.85rem; color:#e6d3d6; }
+
+  /* ---------- Order slip / cart ---------- */
+  .order-wrap{
+    background:var(--white); border-radius:22px; border:1px solid var(--line);
+    padding:0; overflow:hidden; box-shadow:0 30px 60px -34px rgba(90,26,41,.25);
+    display:grid; grid-template-columns:1fr; max-width:640px; margin:0 auto;
+  }
+  .slip-top{ height:20px; background:
+    radial-gradient(circle at 10px -6px, transparent 10px, var(--white) 11px) repeat-x;
+    background-size:20px 20px; background-color: var(--cream);
+  }
+  .order-body{ padding:8px 30px 30px; }
+  .order-body h3{ font-size:1.3rem; color:var(--maroon-deep); margin-bottom:4px; }
+  .order-body .sub{ font-size:.82rem; color:#8a716c; margin-bottom:18px; }
+  .empty-cart{ text-align:center; padding:30px 0; color:#8a716c; font-size:.9rem; }
+  .cart-item{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 0; border-bottom:1px dashed var(--line);
+  }
+  .cart-item .ci-name{ font-size:.92rem; font-weight:500; color:var(--ink); }
+  .cart-item .ci-meta{ font-size:.76rem; color:#8a716c; }
+  .qty-stepper{ display:flex; align-items:center; gap:10px; }
+  .qty-stepper button{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--line); background:var(--cream);
+    cursor:pointer; font-size:.9rem; line-height:1;
+  }
+  .ci-total{ font-family:'Playfair Display'; font-weight:600; color:var(--maroon); min-width:76px; text-align:right; }
+
+  .toggle-row{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px dashed var(--line); }
+  .toggle-row .t-label{ font-size:.9rem; }
+  .toggle-row .t-sub{ font-size:.76rem; color:#8a716c; }
+  .switch{ position:relative; width:44px; height:24px; }
+  .switch input{ opacity:0; width:0; height:0; }
+  .slider{ position:absolute; inset:0; background:#e6d3ce; border-radius:24px; cursor:pointer; transition:.2s; }
+  .slider:before{ content:""; position:absolute; height:18px; width:18px; left:3px; top:3px; background:white; border-radius:50%; transition:.2s; }
+  input:checked + .slider{ background:var(--maroon); }
+  input:checked + .slider:before{ transform:translateX(20px); }
+
+  .sum-row{ display:flex; justify-content:space-between; padding:8px 0; font-size:.9rem; }
+  .sum-row.discount{ color:#2a8a5c; }
+  .sum-row.total{ font-size:1.15rem; font-weight:600; color:var(--maroon-deep); padding-top:14px; border-top:1px solid var(--line); margin-top:6px; }
+  .discount-note{
+    background:var(--cream-deep); border:1px dashed var(--gold); border-radius:10px;
+    padding:10px 14px; font-size:.78rem; color:var(--maroon-deep); margin:14px 0;
+  }
+
+  .contact-fields{ display:grid; gap:12px; margin:18px 0; }
+  .contact-fields input, .contact-fields textarea{
+    font-family:'Jost'; padding:11px 14px; border-radius:10px; border:1px solid var(--line);
+    font-size:.9rem; background:var(--cream); width:100%;
+  }
+  .contact-fields textarea{ resize:vertical; min-height:60px; }
+
+  .pay-options{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0 6px; }
+  .pay-card{ border:1px solid var(--line); border-radius:12px; padding:14px; font-size:.82rem; }
+  .pay-card b{ display:block; font-family:'Playfair Display'; color:var(--maroon-deep); font-size:.95rem; margin-bottom:4px; }
+  .pay-card .num{ font-size:1.05rem; letter-spacing:.03em; color:var(--gold); font-weight:600; }
+
+  .send-btn{
+    width:100%; background:#3AA654; color:white; border:none; padding:15px;
+    border-radius:14px; font-size:1rem; font-weight:600; cursor:pointer; margin-top:14px;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .send-btn:disabled{ background:#c9c2be; cursor:not-allowed; }
+  .send-note{ text-align:center; font-size:.76rem; color:#8a716c; margin-top:10px; }
+
+  /* ---------- Footer ---------- */
+  footer{ background:var(--maroon-deep); color:var(--cream); padding:50px 24px 30px; }
+  .foot-wrap{ max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:34px; }
+  .foot-brand{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .foot-brand img{ width:38px; height:38px; border-radius:50%; }
+  .foot-brand span{ font-family:'Playfair Display'; font-size:1.05rem; }
+  footer h5{ font-size:.82rem; text-transform:uppercase; letter-spacing:.14em; color:var(--gold-soft); margin-bottom:12px; }
+  footer p, footer a{ font-size:.86rem; color:#e6d3d6; text-decoration:none; }
+  footer a:hover{ color:var(--gold-soft); }
+  .foot-bottom{ text-align:center; font-size:.76rem; color:#c9a8ac; margin-top:34px; padding-top:20px; border-top:1px solid rgba(255,255,255,.12); }
+
+  @media (max-width:820px){
+    .hero{ grid-template-columns:1fr; padding-top:36px; }
+    .hero-photo{ max-width:280px; margin:0 auto; }
+    .hero h1{ font-size:2.3rem; }
+    nav ul{ display:none; }
+    .foot-wrap{ grid-template-columns:1fr; }
+    .pay-options{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <img src="velvet-logo.jpg" alt="Velvet Cakes by A. logo">
+      <span>Velvet Cakes <span class="script-accent" style="font-size:1.2rem;">by A.</span></span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#perks">Bulk Discounts</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+      🧺 Cart <span class="cart-count" id="navCartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Old GRA, Gombe State</div>
+    <h1>Soft layers, <em>sweet</em><br>moments, made by Aisha.</h1>
+    <p>Velvet cakes, crispy corndogs and treats baked fresh to order. Pick what you love, tell us where to send it, and pay however's easiest — bank transfer or in person.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">See the Menu</a>
+      <a href="https://wa.me/2347039373168" target="_blank" class="btn-ghost">Chat on WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="ring"><img src="velvet-logo.jpg" alt="Velvet Cakes by A."></div>
+    <div class="hero-badge">Baked fresh<br>on order</div>
+  </div>
+</section>
+
+<svg class="drip" viewBox="0 0 1200 34" preserveAspectRatio="none"><path d="M0,0 C50,30 100,0 150,18 C200,34 250,4 300,20 C350,32 400,2 450,16 C500,30 550,0 600,20 C650,34 700,4 750,18 C800,30 850,0 900,16 C950,30 1000,2 1050,18 C1090,28 1150,6 1200,20 L1200,0 L0,0 Z" fill="#F7E4D8"></path></svg>
+
+<section class="section" id="menu">
+  <div class="section-head">
+    <span class="script-accent">Our Menu</span>
+    <h2>Pick your favorites</h2>
+    <p>Sample pricing below — Aisha can adjust these anytime. Every price is per unit before packaging and discounts.</p>
+  </div>
+
+  <div class="cat-tabs">
+    <button class="cat-tab active" data-cat="all">All</button>
+    <button class="cat-tab" data-cat="cake">Cakes</button>
+    <button class="cat-tab" data-cat="corndog">Corndogs</button>
+    <button class="cat-tab" data-cat="treat">Small Chops & Treats</button>
+  </div>
+
+  <div class="grid" id="menuGrid"></div>
+</section>
+
+<section class="perks" id="perks">
+  <div class="section" style="padding-top:60px;">
+    <div class="section-head">
+      <span class="script-accent" style="color:var(--gold-soft);">Order More, Save More</span>
+      <h2>Bulk order discounts</h2>
+      <p>Automatically applied at checkout based on total items in your cart.</p>
+    </div>
+    <div class="perk-grid">
+      <div class="perk"><div class="num">5+ items</div><h4>5% off</h4><p>Perfect for a small party or office treat run.</p></div>
+      <div class="perk"><div class="num">10+ items</div><h4>10% off</h4><p>Great for birthdays, weddings, or bulk corndog orders.</p></div>
+      <div class="perk"><div class="num">20+ items</div><h4>15% off</h4><p>For large events — message Aisha for custom cake sizes too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="order">
+  <div class="section-head">
+    <span class="script-accent">Checkout</span>
+    <h2>Your order slip</h2>
+    <p>Fill in your details, review the total, then send it straight to Aisha on WhatsApp.</p>
+  </div>
+
+  <div class="order-wrap">
+    <div class="slip-top"></div>
+    <div class="order-body">
+      <h3>Velvet Cakes by A.</h3>
+      <div class="sub">Old GRA, Gombe State · Order Summary</div>
+
+      <div id="cartItems"><div class="empty-cart">Your cart is empty — add something delicious from the menu above 🍰</div></div>
+
+      <div class="toggle-row">
+        <div>
+          <div class="t-label">Need packaging / gift box?</div>
+          <div class="t-sub">Adds ₦500 per order</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="packagingToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="summaryBlock" style="display:none;">
+        <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">₦0</span></div>
+        <div class="sum-row discount" id="sumDiscountRow" style="display:none;"><span id="sumDiscountLabel">Bulk discount</span><span id="sumDiscountAmt">-₦0</span></div>
+        <div class="sum-row" id="sumPackagingRow" style="display:none;"><span>Packaging</span><span>₦500</span></div>
+        <div class="sum-row total"><span>Total</span><span id="sumTotal">₦0</span></div>
+      </div>
+
+      <div class="discount-note" id="discountNote" style="display:none;"></div>
+
+      <div class="contact-fields">
+        <input type="text" id="custName" placeholder="Your name">
+        <input type="text" id="custPhone" placeholder="Your phone number">
+        <input type="text" id="custLocation" placeholder="Delivery address (or write 'Pickup')">
+        <textarea id="custNote" placeholder="Any notes — flavor, cake message, date needed, etc."></textarea>
+      </div>
+
+      <div class="pay-options">
+        <div class="pay-card">
+          <b>Pay by Bank / Opay</b>
+          Send to Opay account below, then attach your receipt when you message.
+          <div class="num" style="margin-top:8px;">7039373168</div>
+          Aisha Yunusa
+        </div>
+        <div class="pay-card">
+          <b>Pay on Delivery</b>
+          Available for orders within Gombe town — confirm with Aisha on WhatsApp first.
+        </div>
+      </div>
+
+      <button class="send-btn" id="sendOrderBtn" disabled>📲 Send Order to Aisha on WhatsApp</button>
+      <div class="send-note">This opens WhatsApp with your order pre-filled, sent directly to Aisha's number so she's notified right away.</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="foot-wrap">
+    <div>
+      <div class="foot-brand">
+        <img src="velvet-logo.jpg" alt="logo">
+        <span>Velvet Cakes by A.</span>
+      </div>
+      <p>Handmade cakes, corndogs and treats from Old GRA, Gombe State — baked with love for every celebration.</p>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <p>📞 <a href="tel:07039373168">0703 937 3168</a></p>
+      <p>💬 <a href="https://wa.me/2347039373168" target="_blank">WhatsApp Aisha</a></p>
+      <p>📍 Old GRA, Gombe State</p>
+    </div>
+    <div>
+      <h5>Payment</h5>
+      <p>Opay: 7039373168</p>
+      <p>Account name: Aisha Yunusa</p>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 Velvet Cakes by A. · Made with love in Gombe.</div>
+</footer>
+
+<script>
+  const MENU = [
+    {id:'rv-sm', cat:'cake', name:'Red Velvet Cake — Small', desc:'6-inch, cream cheese frosting, serves 6–8.', price:12000},
+    {id:'rv-md', cat:'cake', name:'Red Velvet Cake — Medium', desc:'8-inch, cream cheese frosting, serves 12–15.', price:20000},
+    {id:'rv-lg', cat:'cake', name:'Red Velvet Cake — Large', desc:'10-inch, drip finish, serves 20–25.', price:32000},
+    {id:'choc-md', cat:'cake', name:'Chocolate Fudge Cake', desc:'8-inch rich chocolate layers, ganache drip.', price:19000},
+    {id:'vanilla-md', cat:'cake', name:'Vanilla Bean Cake', desc:'8-inch vanilla sponge, buttercream finish.', price:17000},
+    {id:'cupcake-6', cat:'cake', name:'Cupcakes (Box of 6)', desc:'Assorted flavors, buttercream swirl.', price:6000},
+    {id:'cd-classic', cat:'corndog', name:'Classic Corndog', desc:'Crispy golden batter, beef sausage.', price:1500},
+    {id:'cd-cheese', cat:'corndog', name:'Cheese-Stuffed Corndog', desc:'Melted mozzarella core.', price:2000},
+    {id:'cd-combo', cat:'corndog', name:'Corndog Combo (3pcs)', desc:'Mixed classic & cheese, with dip.', price:4500},
+    {id:'chin-chin', cat:'treat', name:'Chin Chin (Pack)', desc:'Crunchy sweet bites, 500g pack.', price:2500},
+    {id:'puffpuff', cat:'treat', name:'Puff Puff (Dozen)', desc:'Soft, fluffy, lightly sweet.', price:2000},
+    {id:'meatpie', cat:'treat', name:'Meat Pie (Pack of 4)', desc:'Flaky pastry, seasoned filling.', price:3000},
+  ];
+
+  const PACKAGING_FEE = 500;
+  const DISCOUNT_TIERS = [ {min:20, pct:15}, {min:10, pct:10}, {min:5, pct:5} ];
+
+  let cart = {}; // id -> qty
+
+  function money(n){ return '₦' + n.toLocaleString('en-NG'); }
+
+  function renderMenu(filter='all'){
+    const grid = document.getElementById('menuGrid');
+    grid.innerHTML = '';
+    MENU.filter(p => filter==='all' || p.cat===filter).forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const icon = p.cat==='cake' ? '🍰' : p.cat==='corndog' ? '🌭' : '🍪';
+      card.innerHTML = `
+        <div class="qty-badge" id="badge-${p.id}">0</div>
+        <div class="icon">${icon}</div>
+        <h3>${p.name}</h3>
+        <div class="desc">${p.desc}</div>
+        <div class="price-row">
+          <div class="price">${money(p.price)}</div>
+          <button class="add-btn" onclick="addItem('${p.id}')">Add to cart</button>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function addItem(id){
+    cart[id] = (cart[id]||0) + 1;
+    refreshAll();
+  }
+  function changeQty(id, delta){
+    cart[id] = (cart[id]||0) + delta;
+    if(cart[id] <= 0) delete cart[id];
+    refreshAll();
+  }
+
+  function totalItemCount(){
+    return Object.values(cart).reduce((a,b)=>a+b,0);
+  }
+
+  function currentDiscountTier(count){
+    for(const tier of DISCOUNT_TIERS){ if(count >= tier.min) return tier; }
+    return null;
+  }
+
+  function refreshAll(){
+    // badges
+    MENU.forEach(p => {
+      const b = document.getElementById('badge-'+p.id);
+      if(!b) return;
+      const q = cart[p.id]||0;
+      b.style.display = q>0 ? 'flex' : 'none';
+      b.textContent = q;
+    });
+    document.getElementById('navCartCount').textContent = totalItemCount();
+    renderCart();
+  }
+
+  function renderCart(){
+    const wrap = document.getElementById('cartItems');
+    const ids = Object.keys(cart);
+    if(ids.length === 0){
+      wrap.innerHTML = '<div class="empty-cart">Your cart is empty — add something delicious from the menu above 🍰</div>';
+      document.getElementById('summaryBlock').style.display = 'none';
+      document.getElementById('discountNote').style.display = 'none';
+      document.getElementById('sendOrderBtn').disabled = true;
+      return;
+    }
+    wrap.innerHTML = '';
+    let subtotal = 0;
+    ids.forEach(id => {
+      const p = MENU.find(m=>m.id===id);
+      const qty = cart[id];
+      const lineTotal = p.price * qty;
+      subtotal += lineTotal;
+      const row = document.createElement('div');
+      row.className = 'cart-item';
+      row.innerHTML = `
+        <div>
+          <div class="ci-name">${p.name}</div>
+          <div class="ci-meta">${money(p.price)} each</div>
+        </div>
+        <div class="qty-stepper">
+          <button onclick="changeQty('${id}',-1)">−</button>
+          <span>${qty}</span>
+          <button onclick="changeQty('${id}',1)">+</button>
+        </div>
+        <div class="ci-total">${money(lineTotal)}</div>`;
+      wrap.appendChild(row);
+    });
+
+    const count = totalItemCount();
+    const tier = currentDiscountTier(count);
+    const discountAmt = tier ? Math.round(subtotal * tier.pct/100) : 0;
+    const packaging = document.getElementById('packagingToggle').checked ? PACKAGING_FEE : 0;
+    const total = subtotal - discountAmt + packaging;
+
+    document.getElementById('summaryBlock').style.display = 'block';
+    document.getElementById('sumSubtotal').textContent = money(subtotal);
+    document.getElementById('sumPackagingRow').style.display = packaging ? 'flex' : 'none';
+    document.getElementById('sumDiscountRow').style.display = tier ? 'flex' : 'none';
+    if(tier){
+      document.getElementById('sumDiscountLabel').textContent = `Bulk discount (${tier.pct}% off, ${count} items)`;
+      document.getElementById('sumDiscountAmt').textContent = '-' + money(discountAmt);
+    }
+    document.getElementById('sumTotal').textContent = money(total);
+
+    const note = document.getElementById('discountNote');
+    const nextTier = [...DISCOUNT_TIERS].reverse().find(t => count < t.min);
+    if(nextTier){
+      note.style.display = 'block';
+      note.textContent = `Add ${nextTier.min - count} more item(s) to unlock ${nextTier.pct}% off!`;
+    } else {
+      note.style.display = tier ? 'block' : 'none';
+      if(tier) note.textContent = `You're getting the maximum ${tier.pct}% bulk discount 🎉`;
+    }
+
+    document.getElementById('sendOrderBtn').disabled = false;
+  }
+
+  document.getElementById('packagingToggle').addEventListener('change', renderCart);
+
+  document.querySelectorAll('.cat-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      renderMenu(tab.dataset.cat);
+      refreshAll();
+    });
+  });
+
+  document.getElementById('sendOrderBtn').addEventListener('click', () => {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const location = document.getElementById('custLocation').value.trim();
+    const note = document.getElementById('custNote').value.trim();
+
+    if(!name || !phone || !location){
+      alert('Please fill in your name, phone number, and delivery address / pickup note before sending your order.');
+      return;
+    }
+
+    let msg = `Hello Aisha! 👋 New order from Velvet Cakes by A. website:\n\n`;
+    Object.keys(cart).forEach(id => {
+      const p = MENU.find(m=>m.id===id);
+      msg += `• ${p.name} x${cart[id]} — ${money(p.price*cart[id])}\n`;
+    });
+    const count = totalItemCount();
+    const subtotal = Object.keys(cart).reduce((s,id)=> s + MENU.find(m=>m.id===id).price*cart[id], 0);
+    const tier = currentDiscountTier(count);
+    const discountAmt = tier ? Math.round(subtotal*tier.pct/100) : 0;
+    const packaging = document.getElementById('packagingToggle').checked ? PACKAGING_FEE : 0;
+    const total = subtotal - discountAmt + packaging;
+
+    msg += `\nSubtotal: ${money(subtotal)}\n`;
+    if(tier) msg += `Bulk discount (${tier.pct}%): -${money(discountAmt)}\n`;
+    if(packaging) msg += `Packaging: ${money(packaging)}\n`;
+    msg += `TOTAL: ${money(total)}\n\n`;
+    msg += `Customer: ${name}\nPhone: ${phone}\nAddress/Pickup: ${location}\n`;
+    if(note) msg += `Note: ${note}\n`;
+    msg += `\nI'll send payment to Opay 7039373168 (Aisha Yunus) or pay on delivery — please confirm 🙏`;
+
+    const url = `https://wa.me/2347039373168?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  });
+
+  renderMenu();
+  refreshAll();
+</script>
+
+</body>
+</html>
